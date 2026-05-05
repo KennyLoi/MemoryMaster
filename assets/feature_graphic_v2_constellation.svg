@@ -1,0 +1,67 @@
+<svg width="1024" height="500" viewBox="0 0 1024 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background: Deep Space Blue -->
+  <defs>
+    <linearGradient id="bannerDeepSpace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1128;stop-opacity:1" /> <!-- Very Dark Blue -->
+      <stop offset="50%" style="stop-color:#001f54;stop-opacity:1" /> <!-- Deep Navy -->
+      <stop offset="100%" style="stop-color:#034078;stop-opacity:1" /> <!-- Dark Blue -->
+    </linearGradient>
+    
+    <!-- Subtle radial glow for depth -->
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" style="stop-color:#1282a2;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#0a1128;stop-opacity:0" />
+    </radialGradient>
+
+    <filter id="glowTextBlue">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Random Color Gradient for Lines -->
+    <linearGradient id="randomColors" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF595E;stop-opacity:1" /> <!-- Red -->
+      <stop offset="25%" style="stop-color:#FFCA3A;stop-opacity:1" /> <!-- Yellow -->
+      <stop offset="50%" style="stop-color:#8AC926;stop-opacity:1" /> <!-- Green -->
+      <stop offset="75%" style="stop-color:#1982C4;stop-opacity:1" /> <!-- Blue -->
+      <stop offset="100%" style="stop-color:#6A4C93;stop-opacity:1" /> <!-- Purple -->
+    </linearGradient>
+  </defs>
+  
+  <rect width="1024" height="500" fill="url(#bannerDeepSpace)"/>
+  <rect width="1024" height="500" fill="url(#centerGlow)"/>
+  
+  <!-- Constellation Lines Decoration (Colorful) -->
+  <path d="M100 100 L200 50 L250 150 L150 200 Z" fill="none" stroke="url(#randomColors)" stroke-width="3" opacity="0.8"/>
+  <circle cx="100" cy="100" r="4" fill="white" opacity="0.9"/>
+  <circle cx="200" cy="50" r="4" fill="white" opacity="0.9"/>
+  <circle cx="250" cy="150" r="4" fill="white" opacity="0.9"/>
+  <circle cx="150" cy="200" r="4" fill="white" opacity="0.9"/>
+  
+  <path d="M800 350 L900 300 L950 400" fill="none" stroke="url(#randomColors)" stroke-width="3" opacity="0.8"/>
+  <circle cx="800" cy="350" r="4" fill="white" opacity="0.9"/>
+  <circle cx="900" cy="300" r="4" fill="white" opacity="0.9"/>
+  <circle cx="950" cy="400" r="4" fill="white" opacity="0.9"/>
+
+  <!-- Scattered Stars -->
+  <circle cx="50" cy="400" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="400" cy="80" r="2" fill="white" opacity="0.5"/>
+  <circle cx="900" cy="100" r="1.5" fill="white" opacity="0.9"/>
+  <circle cx="200" cy="300" r="1" fill="white" opacity="0.4"/>
+  <circle cx="700" cy="50" r="1" fill="white" opacity="0.6"/>
+
+  <!-- Main Icon Element (Simplified Brain - Cyan/Blue Theme) -->
+  <g transform="translate(150, 150)">
+     <circle cx="0" cy="0" r="50" fill="#00B4D8" opacity="0.2"/>
+     <circle cx="0" cy="0" r="30" fill="#0077B6"/>
+  </g>
+
+  <!-- Text -->
+  <text x="512" y="240" font-family="Arial, sans-serif" font-weight="bold" font-size="72" fill="white" text-anchor="middle" style="text-shadow: 0px 0px 20px #001f54;">MEMORY MASTER</text>
+  
+  <!-- Subtitle: COLOR FILLING -->
+  <text x="512" y="310" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#CAF0F8" text-anchor="middle" letter-spacing="8" filter="url(#glowTextBlue)">COLOR FILLING</text>
+</svg>

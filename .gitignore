@@ -1,0 +1,74 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Firebase local deployment cache
+.firebase/
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/build/
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Android signing keys - NEVER commit these!
+**/key.properties
+**/*.jks
+**/*.keystore
+upload-keystore.jks
+
+# Firebase configuration files - Contains API keys
+**/google-services.json
+**/GoogleService-Info.plist
+lib/firebase_options.dart
+
+# Huawei/AppGallery configuration files - Contains client secrets
+**/agconnect-services.json
+
+# Local configuration files
+**/local.properties
+*.local
+.env
+.env.local
+
+# API keys and secrets
+**/secrets.json
+**/api_keys.dart
+**/config.dart

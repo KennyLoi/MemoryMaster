@@ -1,0 +1,58 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "flutter-kenny",
+          "appId": "1:1086041360974:android:c1baf25210705c6659511f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "flutter-kenny",
+          "configurations": {
+            "android": "1:1086041360974:android:c1baf25210705c6659511f",
+            "ios": "1:1086041360974:ios:dc67de9e64a3b6cb59511f",
+            "macos": "1:1086041360974:ios:dc67de9e64a3b6cb59511f",
+            "web": "1:1086041360974:web:0a8b35c2ed2df03759511f",
+            "windows": "1:1086041360974:web:68697a7787c4982e59511f"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/privacy-policy",
+        "destination": "/privacy-policy.html"
+      },
+      {
+        "source": "/terms",
+        "destination": "/terms.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/app-ads.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      }
+    ]
+  }
+}

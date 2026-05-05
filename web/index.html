@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Memory Master - A challenging memory game where you memorize and recreate colorful patterns. Test your memory skills across 120 levels!">
+  <meta name="keywords" content="memory game, puzzle game, brain training, pattern matching, color memory">
+  <meta name="author" content="Memory Master">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Memory Master - Color Pattern Memory Game">
+  <meta property="og:description" content="Memorize the colors, rebuild the grid, and beat tricky anomaly twists across 120 levels.">
+  <meta property="og:image" content="https://flutter-kenny.web.app/app-icon.png">
+  <meta property="og:type" content="website">
+  
+  <!-- iOS meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Memory Master">
+  <link rel="apple-touch-icon" href="app-icon.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="app-icon.png">
+  
+  <title>Memory Master - Color Pattern Memory Game</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Google Fonts for Chinese support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+  <!-- Language Switcher -->
+  <nav class="language-nav">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="zh-cn">简</button>
+      <button class="lang-btn" data-lang="zh-tw">繁</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="app-icon-container">
+        <img src="app-icon.png" alt="Memory Master App Icon" class="app-icon">
+      </div>
+      <h1 class="app-title" data-i18n="title">Memory Master</h1>
+      <p class="tagline" data-i18n="tagline">Memorize. Rebuild. Master.</p>
+      <p class="description" data-i18n="description">Memorize the colors, rebuild the grid, and beat tricky anomaly twists across 120 levels.</p>
+      
+      <!-- Download Buttons -->
+      <div class="download-buttons">
+        <a href="https://play.google.com/store/apps/details?id=io.kenny.memorymaster" 
+           class="store-btn google-play" 
+           target="_blank" 
+           rel="noopener noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+               alt="Get it on Google Play" 
+               class="store-badge">
+          <span class="store-label-spacer"></span>
+        </a>
+        <a href="https://apps.apple.com/us/app/memory-master-pattern-quest/id6758033684" 
+           class="store-btn app-store" 
+           target="_blank" 
+           rel="noopener noreferrer">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" 
+               alt="Download on App Store" 
+               class="store-badge">
+          <span class="store-label-spacer"></span>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Animated Background -->
+    <div class="hero-bg">
+      <div class="stars"></div>
+      <div class="stars2"></div>
+      <div class="stars3"></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="section-title" data-i18n="features_title">Features</h2>
+    <div class="features-grid">
+      <!-- Feature 1: 120 Levels -->
+      <div class="feature-card">
+        <div class="feature-icon">🎮</div>
+        <h3 class="feature-title" data-i18n="feature_1_title">120 Levels</h3>
+        <p class="feature-desc" data-i18n="feature_1_desc">Progress through 3 grid sizes: 2×2, 3×3, and 4×4. Each size brings new challenges!</p>
+      </div>
+      
+      <!-- Feature 2: Anomaly Twists -->
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3 class="feature-title" data-i18n="feature_2_title">Anomaly Twists</h3>
+        <p class="feature-desc" data-i18n="feature_2_desc">Face mirror, rotation, countdown, and more color challenges that keep your brain guessing.</p>
+      </div>
+      
+      <!-- Feature 3: Daily Challenge -->
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3 class="feature-title" data-i18n="feature_3_title">Daily Challenge</h3>
+        <p class="feature-desc" data-i18n="feature_3_desc">Themed daily levels with Speed, Rotation, Complex modes and coin rewards.</p>
+      </div>
+      
+      <!-- Feature 4: Power-ups -->
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title" data-i18n="feature_4_title">Power-ups</h3>
+        <p class="feature-desc" data-i18n="feature_4_desc">Reveal hints, extend time, lock correct squares, and more to help you succeed.</p>
+      </div>
+      
+      <!-- Feature 5: Streak Rewards -->
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3 class="feature-title" data-i18n="feature_5_title">Streak Rewards</h3>
+        <p class="feature-desc" data-i18n="feature_5_desc">Build win streaks to earn bonus coin multipliers up to 2×!</p>
+      </div>
+      
+      <!-- Feature 6: Multi-language -->
+      <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3 class="feature-title" data-i18n="feature_6_title">Multi-language</h3>
+        <p class="feature-desc" data-i18n="feature_6_desc">Play in English, 简体中文, or 繁體中文 - your choice!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Play Section -->
+  <section class="how-to-play">
+    <h2 class="section-title" data-i18n="how_to_play_title">How to Play</h2>
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3 data-i18n="step_1_title">Memorize</h3>
+          <p data-i18n="step_1_desc">Study the colorful grid pattern carefully before it fades away.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3 data-i18n="step_2_title">Rebuild</h3>
+          <p data-i18n="step_2_desc">Select colors from the palette and tap squares to recreate the pattern.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3 data-i18n="step_3_title">Master</h3>
+          <p data-i18n="step_3_desc">Complete all 120 levels and conquer the anomaly challenges!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="/privacy-policy" data-i18n="privacy_policy">Privacy Policy</a>
+        <span class="separator">|</span>
+        <a href="/terms" data-i18n="terms">Terms of Service</a>
+      </div>
+      <p class="copyright">© 2026 Color Vision Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
