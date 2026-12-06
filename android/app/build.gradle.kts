@@ -26,13 +26,13 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -87,6 +87,18 @@ android {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
     implementation("com.huawei.hms:base:6.11.0.301")
+    implementation("androidx.activity:activity-ktx:1.9.3")
+}
+
+// Play updates are rejected unless Billing Library is 8.0.0+. Pin 9.1.0 so a
+// transitive SDK cannot silently pull an older Play Billing artifact.
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "com.android.billingclient") {
+            useVersion("9.1.0")
+            because("Google Play requires Billing Library 8+; 9.1.0 is current")
+        }
+    }
 }
 
 

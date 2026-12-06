@@ -154,6 +154,39 @@ class PurchaseService {
     return _productCoins[productId] ?? 0;
   }
 
+  /// Product IDs offered in the store. Public so tests can lock the catalog.
+  static Set<String> get productIds => Set<String>.unmodifiable(_productIds);
+
+  /// Coin amounts for each product ID. Public so tests can lock the catalog.
+  static Map<String, int> get productCoins =>
+      Map<String, int>.unmodifiable(_productCoins);
+
+  /// Whether a Play Billing / store error should stay silent in the UI.
+  ///
+  /// Play Billing Library 9 reports `BillingResponse.billingUnavailable`
+  /// (instead of `BillingResponse.error`) when the Play Store app is blocked.
+  /// Network errors and user cancellations were already swallowed.
+  static bool shouldSuppressPurchaseError({
+    String? errorCode,
+    String errorMessage = '',
+  }) {
+    final code = (errorCode ?? '').toLowerCase();
+    final message = errorMessage.toLowerCase();
+    return code == '1' ||
+        code == 'user_canceled' ||
+        code.contains('usercanceled') ||
+        code.contains('billingunavailable') ||
+        code.contains('networkerror') ||
+        message.contains('cancel') ||
+        message.contains('cancelled') ||
+        message.contains('user') ||
+        message.contains('networkerror') ||
+        message.contains('billingresponse.networkerror') ||
+        message.contains('network error') ||
+        message.contains('billingunavailable') ||
+        message.contains('billingresponse.billingunavailable');
+  }
+
   /// Purchase a product
   Future<bool> buyProduct(String productId) async {
     if (!_isAvailable) {
@@ -242,23 +275,19 @@ class PurchaseService {
           _purchasePending = false;
           purchasePendingNotifier.value = false;
 
-          // Check if it's a user cancellation (error code 1 is USER_CANCELED on Android)
           final errorCode = purchaseDetails.error?.code;
           final errorMessage =
               purchaseDetails.error?.message ?? 'Purchase failed';
-          final isUserCanceled =
-              errorCode == '1' ||
-              errorCode == 'USER_CANCELED' ||
-              errorMessage.toLowerCase().contains('cancel') ||
-              errorMessage.toLowerCase().contains('user') ||
-              errorMessage.toLowerCase().contains('cancelled');
 
-          if (isUserCanceled) {
+          if (shouldSuppressPurchaseError(
+            errorCode: errorCode,
+            errorMessage: errorMessage,
+          )) {
             debugPrint(
-              'Purchase cancelled by user - resetting purchase pending flag',
+              'Purchase cancelled or unavailable - resetting purchase pending flag',
             );
-            // Reset the flag and don't show error for user cancellation
-            // Complete the purchase to clean up
+            // Reset the flag and don't show error for user cancellation,
+            // network loss, or Play Billing unavailable (e.g. blocked Play Store).
             _handlePurchaseError(purchaseDetails);
           } else {
             // Only call error callback if not already processed

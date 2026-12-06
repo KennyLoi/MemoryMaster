@@ -1092,6 +1092,10 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
 
+  // Android 15+ draws edge-to-edge by default; opt in explicitly so system
+  // bars stay transparent and Flutter handles insets (SafeArea).
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
   // Initialize Firebase
   try {
     await Firebase.initializeApp(
@@ -3379,21 +3383,11 @@ class _ShoppingCartPageState extends State<ShoppingCartPage>
         widget.purchaseService.resetPurchasePending();
       }
 
-      // Don't show error for user cancellation
-      if (error.toLowerCase().contains('cancel') ||
-          error.toLowerCase().contains('user') ||
-          error.toLowerCase().contains('cancelled')) {
-        debugPrint('Purchase cancelled by user');
-        return;
-      }
-
-      // Don't show error for network errors
-      if (error.toLowerCase().contains('networkerror') ||
-          error.toLowerCase().contains('billingresponse.networkerror') ||
-          error.toLowerCase().contains('network error')) {
-        debugPrint(
-          'Purchase network error - not showing error message to user',
-        );
+      // Don't show error for user cancellation, network loss, or Play Billing
+      // unavailable (Play Billing Library 9 reports billingUnavailable when
+      // the Play Store app is blocked).
+      if (PurchaseService.shouldSuppressPurchaseError(errorMessage: error)) {
+        debugPrint('Purchase cancelled or unavailable');
         return;
       }
 
